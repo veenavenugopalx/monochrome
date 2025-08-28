@@ -1,0 +1,258 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monochrome</title>
+  <link rel="stylesheet" href="mono.css">
+
+  <!-- aos animation -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+  <!-- fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Lobster&family=Lobster+Two:ital,wght@0,400;0,700;1,400;1,700&family=Pinyon+Script&family=Sacramento&family=Source+Sans+3:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
+
+  <!-- tailwind css -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body>
+  <script>
+    AOS.init();
+  </script>
+
+  <!-- navbar -->
+  <nav class="navbar">
+    <div class="logo">LVMH</div>
+    <ul class="nav-links">
+      <li><a href="#">HOME</a></li>
+      <li><a href="#">ACCOUNT</a></li>
+      <li><a href="#">ORDERS</a></li>
+      <li><a href="#">SHOP</a></li>
+    </ul>
+    <div>
+      <input type="text" placeholder="Search" class="search-box">
+    </div>
+  </nav>
+
+  <!-- heading with slider -->
+  <section class="relative h-[80vh] flex items-center justify-center text-center text-white overflow-hidden">
+    <!-- Background Images -->
+    <div class="absolute inset-0">
+      <div class="slider-image active" style="background-image: url('https://media.istockphoto.com/id/1306514019/photo/beautiful-girl-with-curly-hairstyle.jpg?s=612x612&w=0&k=20&c=4roFL5l37zg8gDsPuCTisDbIMnzvSGyKLwf8sjzH9oo=');"></div>
+      <div class="slider-image" style="background-image: url('https://media.istockphoto.com/id/1308109186/photo/beauty-portrait-of-young-woman.jpg?s=612x612&w=0&k=20&c=Q_zkITihuBAl1FQ_HReT21MBWTrXmNGXOJrfHim0d7A=');"></div>
+      <div class="slider-image" style="background-image: url('https://femina.wwmindia.com/content/2025/may/looks--thumb1747221484.jpg');"></div>
+    </div>
+
+    <!-- Overlay -->
+    <div class="absolute inset-0 bg-black/40"></div>
+
+    <!-- Content -->
+    <div class="relative z-10 px-6 md:px-12">
+      <h1 class="hero-title text-white">MONOCHROME</h1>
+      <p class="mt-4 text-gray-200">
+        Our products are suitable for a wide range of skin tones, types, and skin types.
+      </p>
+      <button class="btn-primary mt-6" onclick="openPopup()">Get Started</button>
+    </div>
+
+    <!-- Slider Arrows -->
+    <button class="absolute left-4 top-1/2 -translate-y-1/2 bg-white/30 hover:bg-white/60 text-white p-3 rounded-full" onclick="prevSlide()">&#10094;</button>
+    <button class="absolute right-4 top-1/2 -translate-y-1/2 bg-white/30 hover:bg-white/60 text-white p-3 rounded-full" onclick="nextSlide()">&#10095;</button>
+  </section>
+
+  <!-- Popup Modal -->
+  <div id="signupPopup" class="popup hidden">
+    <div class="popup-content">
+      <span class="close-btn" onclick="closePopup()">&times;</span>
+      <h2>Sign Up</h2>
+      <form>
+        <input type="text" placeholder="Full Name" required>
+        <input type="tel" placeholder="Phone Number" required>
+        <input type="email" placeholder="Email Address" required>
+        <button type="submit" class="btn-primary mt-4">Submit</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll(".slider-image");
+
+    function showSlide(index) {
+      slides.forEach((slide, i) => {
+        slide.classList.remove("active");
+        if (i === index) slide.classList.add("active");
+      });
+    }
+
+    function nextSlide() {
+      currentSlide = (currentSlide + 1) % slides.length;
+      showSlide(currentSlide);
+    }
+
+    function prevSlide() {
+      currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+      showSlide(currentSlide);
+    }
+
+    // Popup functions
+    function openPopup() {
+      document.getElementById("signupPopup").classList.remove("hidden");
+    }
+    function closePopup() {
+      document.getElementById("signupPopup").classList.add("hidden");
+    }
+  </script>
+
+  <!-- Features -->
+  <section class="grid grid-cols-2 md:grid-cols-4 text-center bg-[#f3e0da] py-8">
+    <div class="feature"><p class="font-semibold">AFFORDABLE</p></div>
+    <div class="feature"><p class="font-semibold">SUSTAINABLE</p></div>
+    <div class="feature"><p class="font-semibold">ALL SKIN TYPES</p></div>
+    <div class="feature"><p class="font-semibold">CRUELTY FREE</p></div>
+  </section>
+
+  <!-- Products -->
+  <section class="px-10 py-12">
+    <h2 class="text-2xl font-semibold mb-6">Soft Skin Products</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+      <div class="product-card">
+        <img src="https://fentybeauty.com/cdn/shop/files/FV_BESTSELLERS_HP-HERO_MOBILE_V1_HALF_1.jpg?v=1741116999&width=750" alt="SPF Night Cream" class="product-img">
+        <img src="https://jo-elizabeth.com/wp-content/uploads/2023/04/Natural-makeup-artist-croydon-pink-toned-bridal-look.jpg" class="hover-img" alt="info">
+        <p class="font-medium">Glow Berry</p>
+        <p class="price">1,200 INR</p>
+      </div>
+      <div class="product-card">
+        <img src="https://www.usatoday.com/gcdn/presto/2020/10/16/USAT/bd6e03d4-15f5-4d71-8347-b10187c2e449-fentyb.jpg" alt="Peach Lipstick" class="product-img">
+        <img src="https://images.unsplash.com/photo-1594465919760-441fe5908ab0?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8bW9kZWwlMjBtYWtldXB8ZW58MHx8MHx8fDA%3D" class="hover-img" alt="info">
+        <p class="font-medium">Midnight Coral</p>
+        <p class="price">2,899 INR</p>
+      </div>
+      <div class="product-card">
+        <img src="https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/fe8910115860501.60569930c19cf.jpg" alt="Lipstick Cherry" class="product-img">
+        <img src="https://img.freepik.com/premium-photo/beautiful-african-american-woman-with-trendy-makeup-rhinestones-her-eyes-curly-hair-beauty-fa_151428-3398.jpg" class="hover-img" alt="info">
+        <p class="font-medium">Cloud Mate</p>
+        <p class="price">1,678 INR</p>
+      </div>
+      <div class="product-card">
+        <img src="https://api.ellecanada.com/app/uploads/2017/09/576254cd-a7cc-4b86-a448-37d998abdd54-fentybeauty-600x400.jpg" alt="Light Eye Cream" class="product-img">
+        <img src="https://i.pinimg.com/736x/b6/33/99/b63399bff58c3421d8ae4fe0ac81b365.jpg" class="hover-img" alt="info">
+        <p class="font-medium">Moonlit Haze</p>
+        <p class="price">2,876 INR</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- partners -->
+  <section class="partners">
+    <span>SHARE</span>
+    <span>SAVE</span>
+    <span>GIVE</span>
+  </section>
+  
+  <!-- charity -->
+  <section class="rare-section">
+    <!-- Left Text -->
+    <div class="rare-left">
+      <p class="rare-script">
+        Where every shade<br>
+        shapes a <br>
+        smile
+      </p>
+      <button class="btn-primary">Get Started</button>
+    </div>
+    <div data-aos="fade-left" class="flex justify-center">
+      <img src="https://st2.depositphotos.com/4678527/9231/v/450/depositphotos_92311160-stock-illustration-helping-hand-adult-and-children.jpg" alt="Spring Collection" class="hero-img">
+    </div>
+  </section>
+
+  <!-- brands -->
+  <section class="brands bg-[#f4ded7] py-12 w-full">
+    <div class="max-w-7xl mx-auto text-center">
+      <h2 class="text-2xl font-bold mb-2">MONOCHROME BRANDS</h2>
+      <p class="text-gray-700 mb-10">
+        Monochrome's vision of haircare, makeup, skincare + fragrance for all.
+      </p>
+
+      <div data-aos="zoom-in" class="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <!-- mono hair -->
+        <div class="text-center">
+          <img src="https://annassalonelite.com/blog/wp-content/uploads/2019/01/Annas.jpg" alt="Monochrome Hair" 
+              class="rounded-lg w-full h-64 object-cover transform transition duration-500 hover:scale-105 hover:shadow-xl">
+          <p class="mt-4 font-bold">MONOCHROME HAIR</p>
+        </div>
+
+        <!-- Brand 2 -->
+        <div class="text-center">
+          <img src="https://media.istockphoto.com/id/1450343018/photo/beautiful-woman-with-bright-make-up.jpg?s=612x612&w=0&k=20&c=Fvf0aSTuU2zJwsxA66_XBgySeBvtpR2G4oGSqCZAIoY=" alt="Mono Beauty" 
+              class="rounded-lg w-full h-64 object-cover transform transition duration-500 hover:scale-105 hover:shadow-xl">
+          <p class="mt-4 font-bold">MONOCHROME BEAUTY</p>
+        </div>
+
+        <!-- Brand 3 -->
+        <div class="text-center">
+          <img src="https://www.shutterstock.com/image-photo/closeup-shot-woman-glowing-skin-600nw-2494192567.jpg" alt="Mono Skin" 
+              class="rounded-lg w-full h-64 object-cover transform transition duration-500 hover:scale-105 hover:shadow-xl">
+          <p class="mt-4 font-bold">MONOCHROME SKIN</p>
+        </div>
+
+        <!-- Brand 4 -->
+        <div class="text-center">
+          <img src="https://static.wixstatic.com/media/c83c38_bb2de4a12f8740a493a0ced05afdd8a3~mv2.jpg/v1/fill/w_361,h_492,al_c,lg_1,q_80,enc_avif,quality_auto/c83c38_bb2de4a12f8740a493a0ced05afdd8a3~mv2.jpg" alt="Fenty Fragrance" 
+              class="rounded-lg w-full h-64 object-cover transform transition duration-500 hover:scale-105 hover:shadow-xl">
+          <p class="mt-4 font-bold">MONOCHROME FRAGRANCE</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!-- Footer -->
+<footer class="bg-white py-10 border-t border-gray-200">
+  <div class="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+    
+    <!-- Left Column -->
+    <div>
+      <ul class="space-y-3 text-gray-800">
+        <li><a href="#" class="hover:text-gray-500">Start here</a></li>
+        <li><a href="#" class="hover:text-gray-500">About</a></li>
+        <li><a href="#" class="hover:text-gray-500">Blog</a></li>
+      </ul>
+    </div>
+
+    <!-- Middle Column -->
+    <div>
+      <ul class="space-y-3 text-gray-800">
+        <li><a href="#" class="hover:text-gray-500">Contact</a></li>
+        <li><a href="#" class="hover:text-gray-500">Press</a></li>
+        <li><a href="#" class="hover:text-gray-500">Projects</a></li>
+      </ul>
+    </div>
+
+    <!-- Right Column -->
+    <div class="flex flex-col items-start md:items-end space-y-4">
+      <a href="mailto:info@hautemona.com" class="text-gray-800 hover:text-gray-500">
+        info@monochrome.com
+      </a>
+      <div class="flex space-x-4 text-xl">
+        <a href="#" class="hover:text-gray-500"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="hover:text-gray-500"><i class="fab fa-tiktok"></i></a>
+        <a href="#" class="hover:text-gray-500"><i class="fab fa-facebook"></i></a>
+        <a href="#" class="hover:text-gray-500"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Bottom Brand -->
+  <div class="max-w-7xl mx-auto px-6 md:px-12 mt-10 text-left">
+    <p class="text-xl font-semibold tracking-wide text-gray-900">MONOCHROME COSMETICS</p>
+  </div>
+</footer>
+
+  
+
+</body>
+</html>
